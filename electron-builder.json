@@ -1,0 +1,31 @@
+{
+  "appId": "com.grid.app",
+  "productName": "Grid",
+  "directories": {
+    "output": "release"
+  },
+  "files": [
+    "electron/**/*",
+    "backend/dist/**/*",
+    "frontend/dist/**/*",
+    "backend/prisma/**/*"
+  ],
+  "win": {
+    "target": "nsis",
+    "icon": "electron/resources/grid-logo.ico"
+  },
+  "nsis": {
+    "oneClick": false,
+    "allowToChangeInstallationDirectory": true,
+    "installerIcon": "electron/resources/grid-logo.ico",
+    "uninstallerIcon": "electron/resources/grid-logo.ico",
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "Grid"
+  },
+  "publish": {
+    "provider": "github",
+    "owner": "grid-app",
+    "repo": "grid"
+  }
+}

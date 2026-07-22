@@ -1,0 +1,106 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id              String    @id @default(uuid())
+  email           String    @unique
+  passwordHash    String?
+  name            String?
+  avatar          String?
+  googleId        String?   @unique
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  connectedAccounts ConnectedAccount[]
+  folders           Folder[]
+  files             File[]
+  quotaSyncs        QuotaSync[]
+}
+
+model ConnectedAccount {
+  id             String   @id @default(uuid())
+  userId         String
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  provider       String   @default("google")
+  providerAccountId String
+  email          String
+  displayName    String
+  encAccessToken String
+  encRefreshToken String?
+  tokenExpiresAt DateTime?
+  quotaBytes     Int      @default(0)
+  quotaUsedBytes Int      @default(0)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  files File[]
+
+  @@unique([userId, providerAccountId])
+}
+
+model Folder {
+  id           String   @id @default(uuid())
+  userId       String
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name         String
+  parentFolderId String?
+  parentFolder Folder?   @relation("FolderTree", fields: [parentFolderId], references: [id])
+  childFolders Folder[] @relation("FolderTree")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  files File[]
+}
+
+model File {
+  id               String   @id @default(uuid())
+  userId           String
+  user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  connectedAccountId String
+  connectedAccount ConnectedAccount @relation(fields: [connectedAccountId], references: [id], onDelete: Cascade)
+  driveFileId      String
+  name             String
+  mimeType         String
+  sizeBytes        Int      @default(0)
+  parentFolderId   String?
+  parentFolder     Folder?  @relation(fields: [parentFolderId], references: [id])
+  trashed          Boolean  @default(false)
+  shared           Boolean  @default(false)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@unique([connectedAccountId, driveFileId])
+}
+
+model QuotaSync {
+  id          String   @id @default(uuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  connectedAccountId String
+  totalBytes  Int
+  usedBytes   Int
+  syncedAt    DateTime @default(now())
+}
+
+model ProviderConfig {
+  id        String   @id @default(uuid())
+  key       String   @unique
+  encValue  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Session {
+  id        String   @id @default(uuid())
+  userId    String
+  refreshTokenHash String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  revoked   Boolean  @default(false)
+}
