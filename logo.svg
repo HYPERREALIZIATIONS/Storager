@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="top" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6DD5FA"/>
+      <stop offset="100%" stop-color="#2980B9"/>
+    </linearGradient>
+    <linearGradient id="front" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2980B9"/>
+      <stop offset="100%" stop-color="#1A5276"/>
+    </linearGradient>
+    <linearGradient id="side" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1A5276"/>
+      <stop offset="100%" stop-color="#154360"/>
+    </linearGradient>
+    <linearGradient id="bar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#AED6F1"/>
+      <stop offset="100%" stop-color="#85C1E9"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Drop shadow -->
+  <ellipse cx="256" cy="450" rx="140" ry="18" fill="#000" opacity="0.12"/>
+
+  <!-- Back face -->
+  <path d="M106 190 L256 114 L406 190 L406 340 L256 416 L106 340 Z" fill="url(#top)"/>
+
+  <!-- Side face (left) -->
+  <path d="M106 190 L106 340 L256 416 L256 270 Z" fill="url(#side)"/>
+
+  <!-- Front face -->
+  <path d="M256 270 L256 416 L406 340 L406 190 Z" fill="url(#front)"/>
+
+  <!-- Front inset panel -->
+  <rect x="186" y="318" width="140" height="80" rx="10" fill="#FFFFFF" opacity="0.95"/>
+
+  <!-- Data bars -->
+  <rect x="210" y="334" width="92" height="14" rx="7" fill="url(#bar)"/>
+  <rect x="210" y="356" width="92" height="14" rx="7" fill="url(#bar)"/>
+  <rect x="210" y="378" width="68" height="14" rx="7" fill="url(#bar)"/>
+</svg>
