@@ -1,0 +1,13 @@
+node_modules
+dist
+out
+build
+.env
+*.db
+*.key
+*.sqlite
+.DS_Store
+.vite
+.cache
+*.log
+storager-*-portable.exe
